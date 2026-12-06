@@ -24,13 +24,13 @@ ORIGIN, STEP = np.array(spline.ORIGIN), np.array(spline.STEP)
 class MatchedQuery:
     """Specialized fixed-column branch of the shared case query."""
 
-    def __init__(self, engine, cid, row, field, grid):
+    def __init__(self, engine, cid, row, field, grid_points):
         self.engine, self.cid, self.row, self.field, self.grid = (
             engine,
             cid,
             row,
             field,
-            np.asarray(grid),
+            np.asarray(grid_points),
         )
         self.par = torch.tensor(
             [grid.controls(row)], device=self.engine.device, dtype=torch.float32
